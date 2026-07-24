@@ -1,0 +1,86 @@
+# Multipliers Menu Configuration
+
+menu:
+  title: "&c&lYour Multipliers"
+  rows: 6
+
+filter-item-toggle: enabled
+filter-item:
+  material: SIGN
+  data: 0
+  slot: 0
+  name: "&a&lFilter"
+  lore-newest:
+    - "&cClick to toggle"
+    - "&7Currently: &eNewest"
+    - "&bClick to go to Oldest"
+  lore-oldest:
+    - "&cClick to toggle"
+    - "&7Currently: &eOldest"
+    - "&bClick to go to Newest"
+
+multiplier-info-item-toggle: enabled
+multiplier-info-item:
+  material: PAPER
+  data: 0
+  slot: 4
+  name: "&a&lYour Multiplier %player_name%"
+  lore:
+    - "&8Information"
+    - ""
+    - "&cYour Money multiplier"
+    - "&aYou have a multiplier of"
+    - "&c%multiplier%x"
+
+reason-slots-start-from-slot: 9
+reason-item:
+  material: MAP
+  data: 0
+  name: "&a&lMultiplier Reason"
+  lore:
+    - "&7You received a"
+    - "&7Multiplier of:"
+    - "&6&l%multipliergive%x"
+    - "&7And the reason is:"
+    - "%reason%"
+
+previous-page-item-toggle: enabled
+previous-page-item:
+  material: ARROW
+  data: 0
+  slot: 45
+  name: "&c&lPrevious Page"
+  lore:
+    - "&cClick to go to"
+    - ""
+    - "&cPrevious Page"
+
+next-page-item-toggle: enabled
+next-page-item:
+  material: ARROW
+  data: 0
+  slot: 53
+  name: "&c&lNext Page"
+  lore:
+    - "&cClick to go to"
+    - ""
+    - "&cNext Page"
+
+fillers:
+  '1':
+    material: STAINED_GLASS_PANE
+    data: 7
+    name: "&c"
+    lore:
+      - "&c"
+      - "&fThis is a filler"
+      - "&cEeeexaaaampleeee"
+    slots: [1, 2, 3, 5, 6, 7, 8]
+  '2':
+    material: STAINED_GLASS_PANE
+    data: 3
+    name: "&7&lFILLER 2"
+    lore:
+      - "&cinfinite lore"
+      - "&a&lLINESSS"
+    slots: [9, 10, 11, 15, 16, 17, 18]

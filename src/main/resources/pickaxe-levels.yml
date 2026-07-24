@@ -1,0 +1,26 @@
+# ============================================================
+# Pickaxe levels — players level up by mining cumulative blocks.
+# Keys are pickaxe levels (as strings). Level 1 is the starting level.
+# ============================================================
+levels:
+  '2':
+    blocks_required: 1300
+    rewards-toggle: enabled
+    rewards:
+      - "tokens give %player% 10000000"
+      - "tm message %player% &6&LPickaxe Levels\n&7Your pickaxe is now level &6&n2&6"
+  '3':
+    blocks_required: 3000
+    rewards-toggle: enabled
+    rewards:
+      - "tokens give %player% 20000000"
+  '4':
+    blocks_required: 6000
+    rewards-toggle: enabled
+    rewards:
+      - "tokens give %player% 40000000"
+  '5':
+    blocks_required: 12000
+    rewards-toggle: disabled
+    rewards:
+      - "tokens give %player% 80000000"

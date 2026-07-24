@@ -1,0 +1,98 @@
+# ============================================================
+# Drill System configuration.
+#
+# Each top-level key is a drill type (the name used in
+# /drills give <player> <drill_name> <amount>). Drills are
+# infinitely creatable — there is no limit on how many a
+# player can place.
+#
+# When a player places a drill item on the ground:
+#   1. The plugin checks if the placement location is inside
+#      a valid zone (defined in zones.yml).
+#   2. If valid: the drill item is consumed and the drill
+#      begins mining layer-by-layer from the top of the zone
+#      down to the bottom.
+#   3. If invalid: the drill is NOT consumed and the
+#      no-allowed-zone message is sent (if enabled).
+#
+# Per layer, the drill:
+#   - Spawns the drill block (material) 1 block ABOVE the
+#     placement X/Z so it is visible on the mine surface
+#   - Mines the full NxN area (area x area) of that layer
+#   - Despawns the drill block
+#   - Moves down one Y level
+#   - Repeats until the zone's bottom Y is reached
+#
+# The drill never breaks bedrock.
+#
+# area: full width of the NxN square (e.g. "5" = 5x5, "10" = 10x10)
+# speed: layers mined per second
+# ============================================================
+
+Basic:
+  raw-name: "Basic Drill"
+  material: HOPPER
+  data: 0
+  name: "&2&lBasic &7&lHopper"
+  lore:
+    - "&7Put this item in a mine to"
+    - "&7break a 5x5 area"
+  # Area size: 5 = 5x5 per layer
+  area: "5"
+  # Layers mined per second
+  speed: "1"
+  cooldown:
+    enabled: true
+    time: "5"
+    message:
+      enabled: true
+      lines:
+        - "&cYou can't place this Basic Drill!"
+        - "&cYou need to wait &c&l5 seconds&c!"
+  no-allowed-zone:
+    enabled: true
+    message:
+      - "&cYou can't place a Drill here!"
+      - "&cThis zone does not allow Drills!"
+  # If true, blocks broken by the drill count toward %blocksbroken%
+  # (stat increment only — no enchantment triggers).
+  count-blocks: true
+  # If true, when the drill finishes, give the player tokens calculated
+  # from tokens-percentage.
+  give-tokens: true
+  # Formula: %player_tokens% is replaced with the player's current token
+  # balance before evaluating the expression.
+  tokens-percentage: "%player_tokens% * 0.05"
+  # If true, all blocks broken by the drill are automatically sold using
+  # the existing auto-sell system and block prices.
+  auto-sell-items-broken: true
+
+Mega:
+  raw-name: "Mega Drill"
+  material: HOPPER
+  data: 0
+  name: "&c&lMega &7&lHopper"
+  lore:
+    - "&7Put this item in a mine to"
+    - "&7break a 10x10 area"
+  # Area size: 10 = 10x10 per layer
+  area: "10"
+  # Layers mined per second
+  speed: "2"
+  cooldown:
+    enabled: true
+    time: "5"
+    message:
+      enabled: true
+      lines:
+        - "&cYou can't place this Mega Drill!"
+        - "&cYou need to wait &c&l5 seconds&c!"
+  no-allowed-zone:
+    enabled: true
+    message:
+      - "&cYou can't place a Drill here!"
+      - "&cThis zone does not allow Drills!"
+  count-blocks: true
+  give-tokens: true
+  tokens-percentage: "%player_tokens% * 0.05"
+  auto-sell-items-broken: true

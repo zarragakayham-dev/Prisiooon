@@ -1,0 +1,78 @@
+name: CustomPickaxe
+version: 1.0.0
+main: com.custompickaxe.CustomPickaxe
+api-version: 1.8
+author: CustomPickaxe
+description: Feature-rich mining plugin with custom enchants, pickaxe levels, token economy, zone-restricted enchantments, and AutoSell multipliers.
+
+depend: [Vault]
+softdepend: [PlaceholderAPI]
+
+commands:
+  enchantwand:
+    description: Gives the executing player the enchant zone selection wand.
+    usage: /enchantwand
+  tokens:
+    description: Built-in token economy management.
+    usage: /tokens give|take|balance [player] [amount]
+  custompickaxe:
+    description: Reload plugin configuration.
+    usage: /custompickaxe reload
+  givefirstjoinpickaxe:
+    description: Give a player the first-join starter pickaxe.
+    usage: /givefirstjoinpickaxe <player>
+    permission: custompickaxe.admin
+  sellprice:
+    description: Set the sell price for an item
+    usage: /<command> <amount>
+    permission: autosell.admin
+  multipliergive:
+    description: Give a multiplier to a player
+    usage: /<command> <player> <multiplier> <reason>
+    permission: autosell.admin
+    aliases: [mpg]
+  multiplierset:
+    description: Set a player's multiplier
+    usage: /<command> <player> <multiplier> <reason>
+    permission: autosell.admin
+    aliases: [mpset]
+  multipliers:
+    description: Open the multipliers menu
+    usage: /<command>
+  autosellreload:
+    description: Reload the plugin configuration
+    usage: /<command>
+    permission: autosell.admin
+    aliases: [asmreload]
+  drills:
+    description: Give drill items to players
+    usage: /drills give <player> <drill_name> <amount>
+    permission: custompickaxe.admin
+  bombs:
+    description: Give bomb items to players
+    usage: /bombs give <player> <bomb_id> <amount>
+    permission: custompickaxe.admin
+  pmine:
+    description: Private mines — admin editor and mine creation.
+    usage: /pmine admineditor <create|setspawn|done> | /pmine create <schematicKey>
+    permission: custompickaxe.admin
+  mine:
+    description: Private mines — teleport to your mine.
+    usage: /mine tp
+
+permissions:
+  custompickaxe.staff:
+    description: Allows use of the enchant zone wand.
+    default: op
+  custompickaxe.tokens.admin:
+    description: Allows giving/taking tokens and checking other players' balances.
+    default: op
+  custompickaxe.admin:
+    description: Allows reloading the plugin configuration and giving first-join pickaxes.
+    default: op
+  autosell.admin:
+    description: Access to AutoSell admin commands.
+    default: op
+  privatemines.admin:
+    description: Allows use of the private mines admin editor and mine creation.
+    default: op

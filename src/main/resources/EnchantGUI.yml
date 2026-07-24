@@ -1,0 +1,51 @@
+# ============================================================
+# EnchantGUI — opened by right-clicking with the custom pickaxe.
+# Enchantment items are placed at their configured `slot` from
+# their individual YAML files in the `enchants/` folder.
+# ============================================================
+title: "&8Custom Enchantments"
+lines: 6
+
+decorative-items:
+  '1':
+    material: STAINED_GLASS_PANE
+    data: 7
+    name: "&7&lDecorative Item"
+    lore:
+      - "&cDecorative Item"
+      - "&7Infinite Lines"
+    slots: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+  '2':
+    material: STAINED_GLASS_PANE
+    data: 15
+    name: "&8"
+    lore: []
+    slots: [45, 46, 47, 48, 49, 50, 51, 52, 53]
+
+# ============================================================
+# Global fallback for the proc message toggle item.
+# Used when use-defaultprocitem: true is set in an enchant's yml.
+# Each enchant can override this completely with its own proc-item block.
+# ============================================================
+default-proc-item:
+  slot: "21"
+  enabled:
+    material: PAPER
+    data: 0
+    name: "&a&lProc Message"
+    lore:
+      - "&7"
+      - "&aClick to disable proc message"
+      - "&7"
+      - "&cNote:"
+      - "&7Click to disable :D"
+  disabled:
+    material: PAPER
+    data: 0
+    name: "&c&lProc Message"
+    lore:
+      - "&7"
+      - "&cClick to enable proc message"
+      - "&7"
+      - "&cNote:"
+      - "&7Click to enable :D"

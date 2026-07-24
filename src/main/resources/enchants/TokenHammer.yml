@@ -1,0 +1,70 @@
+# ============================================================
+# TokenHammer — example custom enchantment.
+# Gives the player a random token amount while mining.
+# ============================================================
+Item-In-GUI:
+  raw-name: "TokenHammer"
+  name: "&6&lTokenHammer"
+  material: WATCH
+  data: 0
+  slot: 40
+  lore:
+    - "&6Ability to Gain more tokens while mining"
+    - "&6Click here to Purchase it!"
+
+enchantment-information:
+  pickaxeLevelRequired: "1"
+  max-level: "500"
+  initialCost: "12"
+  increaseCostBy: "6"
+  chance: 0.2
+  amountToGive: "level * 0.1"
+  max-chance: 0.95
+  count-blocks: true
+  # Random token range, evaluated per-activation with the player's current level.
+  min-tokens: "level * 5"
+  max-tokens: "level * 15"
+
+messages:
+  not-pickaxe-level-required:
+    enabled: true
+    message:
+      - "&c&lSorry! &cYou need a higher Pickaxe Level to unlock this Enchant!"
+  no-tokens:
+    enabled: true
+    message:
+      - "&c&lSorry! &cYou need more Tokens :("
+  activated:
+    enabled: true
+    message:
+      - "&6&lTOKEN HAMMER ENCHANT ACTIVATED"
+      - "&6TOKEN HAMMER GIVE YOU > %tokens_gained%"
+
+# ============================================================
+# Proc message toggle
+# ============================================================
+toggle-proc-message: true
+toggle-proc-item: true
+use-defaultprocitem: false
+proc-item:
+  slot: "21"
+  enabled:
+    material: PAPER
+    data: 0
+    name: "&a&lProc Message"
+    lore:
+      - "&7"
+      - "&aClick to disable proc message"
+      - "&7"
+      - "&cNote:"
+      - "&7Click to disable :D"
+  disabled:
+    material: PAPER
+    data: 0
+    name: "&c&lProc Message"
+    lore:
+      - "&7"
+      - "&cClick to enable proc message"
+      - "&7"
+      - "&cNote:"
+      - "&7Click to enable :D"

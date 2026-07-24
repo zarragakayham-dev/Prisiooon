@@ -1,0 +1,19 @@
+# AutoSellMultiplier Configuration
+
+block-sold-message-toggle: enabled
+
+all-items-sold: disable
+all-items-price: 3000
+
+placeholder-format: "&7(&9%quantity%&7)"
+
+messages:
+  sell-price-set: "&aSuccessfully set sell price for &e%material% &ato &e$%price%"
+  no-item-in-hand: "&cYou must hold an item in your hand!"
+  invalid-amount: "&cInvalid amount! Please use a valid number."
+  multiplier-given: "&aGave &e%player% &aa multiplier of &e%multiplier%x"
+  multiplier-set: "&aSet &e%player%'s &amultiplier to &e%multiplier%x"
+  player-not-found: "&cPlayer not found!"
+  invalid-multiplier: "&cInvalid multiplier! Use decimals like 0.5, 1.2, 25.3, etc."
+  multiplier-received: "&aYou received a &e%multiplier%x &amultiplier! Reason: %reason%"
+  block-sold-batch: "&a+$%amount% &7(%blocks% blocks mined, Multiplier: %multiplier%x)"

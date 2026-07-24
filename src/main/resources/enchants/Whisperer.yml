@@ -1,0 +1,103 @@
+# ============================================================
+# Whisperer — custom enchantment.
+# On activation, spawns a flying baby zombie at the top-center
+# of the mine region. The zombie mines downward, layer by layer,
+# using the owning player's pickaxe + enchantments. All token
+# and enchantment rewards are credited to the owning player.
+# ============================================================
+Item-In-GUI:
+  raw-name: "Whisperer"
+  name: "&2&lWhisperer"
+  material: SKULL_ITEM
+  data: 0
+  slot: 42
+  lore:
+    - "&2Spawns a flying zombie that mines for you"
+    - "&2Click here to Purchase it!"
+
+enchantment-information:
+  pickaxeLevelRequired: "1"
+  max-level: "50"
+  initialCost: "100"
+  increaseCostBy: "50"
+  chance: 0.01
+  amountToGive: "level * 0.005"
+  max-chance: 0.25
+  count-blocks: false
+  # If true, the Whisperer enchantment can be activated again even
+  # while a Whisperer zombie is already active for that player.
+  # If false, once a zombie is active for a player the enchantment
+  # cannot trigger again for that same player until the zombie
+  # despawns. This restriction is per player, not global.
+  activated-when-already-active: true
+  # Cooldown (in seconds) applied to a player after their Whisperer
+  # zombie despawns. While on cooldown the Whisperer enchantment will
+  # not roll its activation chance at all when that player mines.
+  # The cooldown is per player and persists across block breaks until
+  # it expires. While on cooldown, NO message is sent to the player.
+  whisperer-cooldown: "30"
+
+# Seconds before the zombie auto-despawns.
+zombie-duration: 30
+
+# Optional custom name tag for the zombie.
+zombie-name: "&2&lWhisperer Zombie"
+
+messages:
+  not-pickaxe-level-required:
+    enabled: true
+    message:
+      - "&c&lSorry! &cYou need a higher Pickaxe Level to unlock this Enchant!"
+  no-tokens:
+    enabled: true
+    message:
+      - "&c&lSorry! &cYou need more Tokens :("
+  activated:
+    enabled: true
+    message:
+      - "&2&lWHISPERER ENCHANT ACTIVATED"
+      - "&2A flying zombie is now mining for you!"
+  enchant-activated:
+    enabled: true
+    message:
+      - "&2&lZOMBIE ENCHANT > &7%Enchant% ACTIVATED"
+      - "&bThe zombie has activated a enchant"
+      - "&7Y te dio las recompensas como si tu fose el que mino!"
+  # Message sent to the player when their Whisperer zombie despawns
+  # (after zombie-duration expires or is manually removed). Read
+  # before sending — only send if enabled is true.
+  whisperer-despawned:
+    enabled: true
+    message:
+      - "&2Whisperer Enchant"
+      - "&cDEACTIVATED :("
+      - "&9Keep Mining!"
+
+# ============================================================
+# Proc message toggle
+# ============================================================
+toggle-proc-message: true
+toggle-proc-item: true
+use-defaultprocitem: false
+proc-item:
+  slot: "21"
+  enabled:
+    material: PAPER
+    data: 0
+    name: "&a&lProc Message"
+    lore:
+      - "&7"
+      - "&aClick to disable proc message"
+      - "&7"
+      - "&cNote:"
+      - "&7Click to disable :D"
+  disabled:
+    material: PAPER
+    data: 0
+    name: "&c&lProc Message"
+    lore:
+      - "&7"
+      - "&cClick to enable proc message"
+      - "&7"
+      - "&cNote:"
+      - "&7Click to enable :D"

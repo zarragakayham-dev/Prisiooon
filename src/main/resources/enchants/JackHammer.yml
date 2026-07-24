@@ -1,0 +1,74 @@
+# ============================================================
+# JackHammer — custom enchantment.
+# On activation, breaks a full horizontal layer (same Y) of the
+# mine zone the player is currently in. Bedrock is preserved.
+# ============================================================
+Item-In-GUI:
+  raw-name: "JackHammer"
+  name: "&b&lJackHammer"
+  material: ANVIL
+  data: 0
+  slot: 41
+  lore:
+    - "&bBreaks an entire layer of the mine on activation"
+    - "&bClick here to Purchase it!"
+
+enchantment-information:
+  pickaxeLevelRequired: "1"
+  max-level: "500"
+  initialCost: "20"
+  increaseCostBy: "10"
+  chance: 0.05
+  amountToGive: "level * 0.02"
+  max-chance: 0.5
+  count-blocks: true
+  tokenhammer-count: true
+
+messages:
+  not-pickaxe-level-required:
+    enabled: true
+    message:
+      - "&c&lSorry! &cYou need a higher Pickaxe Level to unlock this Enchant!"
+  no-tokens:
+    enabled: true
+    message:
+      - "&c&lSorry! &cYou need more Tokens :("
+  activated:
+    enabled: true
+    message:
+      - "&b&lJACK HAMMER ENCHANT ACTIVATED"
+      - "&bBroke a full layer of the mine!"
+
+# ============================================================
+# Proc message toggle — lets players mute this enchant's
+# activation message from inside the PurchaseEnchant GUI.
+# ============================================================
+# Enables the per-player toggle functionality for this enchantment.
+toggle-proc-message: true
+# Whether the toggle item appears in the PurchaseEnchant submenu.
+toggle-proc-item: true
+# When true, use the global default-proc-item from EnchantGUI.yml
+# instead of the proc-item defined below.
+use-defaultprocitem: false
+proc-item:
+  slot: "21"
+  enabled:
+    material: PAPER
+    data: 0
+    name: "&a&lProc Message"
+    lore:
+      - "&7"
+      - "&aClick to disable proc message"
+      - "&7"
+      - "&cNote:"
+      - "&7Click to disable :D"
+  disabled:
+    material: PAPER
+    data: 0
+    name: "&c&lProc Message"
+    lore:
+      - "&7"
+      - "&cClick to enable proc message"
+      - "&7"
+      - "&cNote:"
+      - "&7Click to enable :D"

@@ -1,0 +1,100 @@
+# ============================================================
+# PurchaseEnchant — opened when a player clicks an enchantment in EnchantGUI.
+# Placeholders (replaced dynamically):
+#   %enchant%               — enchantment raw name
+#   %tokens_to_remove%       — token cost (compact formatted, e.g. "1k", "12.50M")
+#   %enchant_max_level%      — maximum level of the enchantment
+#   %current_enchant_level%  — player's current level of the enchantment
+#   %enchant_max_can_afford% — max levels the player can afford (for MAX_CAN_AFFORD)
+# ============================================================
+title: "&8Purchase %enchant%"
+rows: 3
+
+items:
+  '1':
+    material: STAINED_GLASS_PANE
+    data: 7
+    name: "&7Decorative"
+    lore:
+      - "&7Decorative item"
+    slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  '2':
+    material: STAINED_GLASS_PANE
+    data: 5
+    name: "&a&lBUY +1 Level"
+    lore:
+      - "&7Click to buy 1 level"
+      - "&7Current Level: &e%current_enchant_level%"
+      - "&6Cost: &e%tokens_to_remove% tokens"
+    slot: 11
+    action: PURCHASE_LEVELS
+    quantity: 1
+  '3':
+    material: STAINED_GLASS_PANE
+    data: 5
+    name: "&a&lBUY +50 Levels"
+    lore:
+      - "&7Click to buy 50 levels"
+      - "&7Current Level: &e%current_enchant_level%"
+      - "&6Cost: &e%tokens_to_remove% tokens"
+    slot: 12
+    action: PURCHASE_LEVELS
+    quantity: 50
+  '4':
+    material: STAINED_GLASS_PANE
+    data: 5
+    name: "&a&lBUY +100 Levels"
+    lore:
+      - "&7Click to buy 100 levels"
+      - "&7Current Level: &e%current_enchant_level%"
+      - "&6Cost: &e%tokens_to_remove% tokens"
+    slot: 13
+    action: PURCHASE_LEVELS
+    quantity: 100
+  '5':
+    material: STAINED_GLASS_PANE
+    data: 5
+    name: "&a&lBUY +500 Levels"
+    lore:
+      - "&7Click to buy 500 levels"
+      - "&7Current Level: &e%current_enchant_level%"
+      - "&6Cost: &e%tokens_to_remove% tokens"
+    slot: 14
+    action: PURCHASE_LEVELS
+    quantity: 500
+  '6':
+    material: STAINED_GLASS_PANE
+    data: 5
+    name: "&a&lBUY MAX Levels"
+    lore:
+      - "&7Click to buy to max level"
+      - "&7Current Level: &e%current_enchant_level%"
+      - "&7Max Level: &e%enchant_max_level%"
+      - "&6Cost: &e%tokens_to_remove% tokens"
+    slot: 15
+    action: PURCHASE_LEVELS
+    quantity: MAX
+  '7':
+    material: STAINED_GLASS_PANE
+    data: 5
+    name: "&a&lBUY MAX CAN AFFORD"
+    lore:
+      - "&7Click to buy max affordable levels"
+      - "&7Current Level: &e%current_enchant_level%"
+      - "&7Can Afford: &e%enchant_max_can_afford% &7levels"
+      - "&6Cost: &e%tokens_to_remove% tokens"
+    slot: 16
+    action: PURCHASE_LEVELS
+    quantity: MAX_CAN_AFFORD
+  '8':
+    material: ENCHANTED_BOOK
+    data: 0
+    name: "&a&lFULLY MAXED"
+    lore:
+      - "&7"
+      - "&aInformation:"
+      - "&fLevel: %current_enchant_level%"
+      - ""
+      - "&7Congrats! You have &afully maxed &7this enchant!"
+    action: LEVEL_MAXED
+    toggle: true

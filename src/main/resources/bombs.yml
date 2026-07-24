@@ -1,0 +1,96 @@
+# ============================================================
+# Bombs — throwable explosives that break blocks in a sphere.
+# Each bomb is keyed by its ID. All fields are configurable.
+# ============================================================
+bombs:
+  common_grenade:
+    affect-pickaxe-levels: true
+    affect-tokenhammer: true
+    affect-autosell: true
+    item:
+      animation: true
+      explosion-radius: 4
+      send-entity: true
+      name: '&a&lCommon Grenade'
+      material: TNT
+      glowing: true
+      lore:
+        - ''
+        - '&fThrow this &a&lCommon'
+        - '&fgrenade onto your mine'
+        - '&fto form a huge explosion'
+        - ''
+        - '&7&o(( Right click to use ))'
+
+  rare_grenade:
+    affect-pickaxe-levels: true
+    affect-tokenhammer: true
+    affect-autosell: true
+    item:
+      animation: true
+      explosion-radius: 7
+      send-entity: true
+      name: '&b&lRare Grenade'
+      material: GOLD_BLOCK
+      glowing: false
+      lore:
+        - ''
+        - '&fA powerful rare grenade'
+        - '&fwith a larger blast radius'
+        - ''
+        - '&7&o(( Right click to use ))'
+
+  epic_bomb:
+    affect-pickaxe-levels: true
+    affect-tokenhammer: true
+    affect-autosell: true
+    item:
+      animation: true
+      explosion-radius: 10
+      send-entity: true
+      name: '&d&lEpic Bomb'
+      material: EMERALD_BLOCK
+      glowing: true
+      lore:
+        - ''
+        - '&fAn &d&lepic bomb'
+        - '&fthat decimates a huge area'
+        - ''
+        - '&7&o(( Right click to use ))'
+
+  legendary_nuke:
+    affect-pickaxe-levels: true
+    affect-tokenhammer: true
+    affect-autosell: true
+    item:
+      animation: true
+      explosion-radius: 15
+      send-entity: true
+      name: '&4&lLegendary Nuke'
+      material: REDSTONE_BLOCK
+      glowing: true
+      lore:
+        - ''
+        - '&fThe &4&lultimate explosive'
+        - '&fclears an enormous sphere'
+        - '&fof blocks instantly'
+        - ''
+        - '&7&o(( Right click to use ))'
+
+  instant_tnt:
+    affect-pickaxe-levels: false
+    affect-tokenhammer: false
+    affect-autosell: true
+    item:
+      animation: false
+      explosion-radius: 5
+      send-entity: false
+      name: '&c&lInstant TNT'
+      material: TNT
+      glowing: false
+      lore:
+        - ''
+        - '&fExplodes instantly on use'
+        - '&fno animation, no projectile'
+        - ''
+        - '&7&o(( Right click to use ))'

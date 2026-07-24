@@ -1,0 +1,27 @@
+# ============================================================
+# Block break rewards — milestone-based, executed once per player
+# Keys are block-count milestones (as strings).
+# ============================================================
+rewards:
+  '100':
+    message: true
+    messages:
+      - "&6&lBLOCKS &7You have completed the mission"
+      - "&6&lOF BREAKING 100 BLOCKS!"
+      - "&c&lCONGRATULATION! %player%"
+    commands:
+      - "tokens give %player% 100000"
+      - "give %player% diamond 1"
+  '500':
+    message: true
+    messages:
+      - "&6&lYou broke 500 blocks!"
+    commands:
+      - "tokens give %player% 500000"
+  '1000':
+    message: true
+    messages:
+      - "&6&lMILESTONE &71000 blocks mined!"
+    commands:
+      - "tokens give %player% 1000000"
+      - "give %player% diamond_block 1"

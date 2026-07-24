@@ -1,0 +1,135 @@
+# ============================================================
+# CustomPickaxe main configuration
+# ============================================================
+
+# First-join pickaxe given to new players.
+first-join-pickaxe:
+  enabled: true
+  name: '&8[&e&lStarter Pickaxe&8]'
+  material: DIAMOND_PICKAXE
+  data: 0
+  enchants:
+    - efficiency 10
+    - TokenHammer 10
+
+# Custom pickaxe identification + dynamic lore template.
+Pickaxe:
+  # NBT tag used to identify the custom pickaxe (do not change unless you know what you're doing)
+  nbt-key: "custompickaxe.pickaxe"
+  # Base vanilla enchantments applied to a freshly-issued pickaxe (level 1).
+  # Efficiency is a vanilla enchant here; Unbreaking has been removed.
+  base-vanilla-enchants:
+    - efficiency 5
+  lore:
+    - ''
+    - '&eInformations'
+    - ' &e&l▎ &fOwner: &e%player_name%'
+    - ' &e&l▎ &fLevel: &e%PickaxeLevel%'
+    - ' &e&l▎ &fBlocks: &e%blocksbroken%'
+    - ''
+    - '&eEnchantments'
+    - ' &e&l▎ %Enchant-1%'
+    - ' &e&l▎ %Enchant-2%'
+    - ' &e&l▎ %Enchant-3%'
+    - ' &e&l▎ %Enchant-4%'
+    - ' &e&l▎ %Enchant-5%'
+    - ' &e&l▎ %Enchant-6%'
+    - ' &e&l▎ %Enchant-7%'
+    - ' &e&l▎ %Enchant-8%'
+    - ' &e&l▎ %Enchant-9%'
+    - ' &e&l▎ %Enchant-10%'
+    - ' &e&l▎ %Enchant-11%'
+    - ' &e&l▎ %Enchant-12%'
+    - ' &e&l▎ %Enchant-13%'
+    - ' &e&l▎ %Enchant-14%'
+    - ' &e&l▎ %Enchant-15%'
+
+# When true, Efficiency (a vanilla enchant on the item) appears in the
+# Enchantments lore section alongside custom enchants like JackHammer,
+# TokenHammer, etc. When false, Efficiency does not appear in the lore
+# at all (though the enchant still functions).
+show-efficiency-in-lore: false
+
+# When true, the custom pickaxe is completely unbreakable — durability
+# never decreases, always stays at 100%, and the item cannot be destroyed
+# under any circumstances. When false, normal durability behavior applies.
+unbreakable-pickaxe: true
+
+# Staff wand item configuration.
+wand:
+  material: STICK
+  name: '&6&lEnchant Zone Wand'
+  lore:
+    - '&7Left-click: &eSet Corner 1'
+    - '&7Right-click: &eSet Corner 2'
+    - '&7Shift + Right-click: &eSave zone'
+    - ''
+    - '&cStaff only item'
+
+# Auto-save interval in seconds for player data.
+auto-save-interval-seconds: 300
+
+# Debug mode (prints extra console info).
+debug: false
+
+# ============================================================
+# Pickaxe restriction & keep-on-death system
+# ============================================================
+
+# When true, the custom pickaxe cannot be moved in any way:
+# cannot be dropped, moved between inventory slots, placed in
+# containers, or swapped. When false, movement is freely allowed.
+block-pickaxe: true
+
+# If block-pickaxe is true AND block-message is true, display the
+# message lines below to the player when they attempt to move the
+# pickaxe and the action is cancelled. If false, silently cancel.
+block-message: true
+message:
+  - "&c&lSorry! &cYou cant move Pickaxe :)"
+  - "&c&lError? &cContact an Admin"
+
+# When true, the pickaxe is NOT dropped on death and remains in the
+# player's inventory after respawn.
+Keep-After-Death: true
+
+# When true, send the keep-death-message-lines to the player upon
+# respawn after dying (and the pickaxe was kept).
+Keep-death-message: true
+keep-death-message-lines:
+  - "&cYour pickaxe continued even after you died!"
+
+# ============================================================
+# 30-second mining summary system
+# ============================================================
+Summary:
+  # Master toggle for the summary system.
+  enabled: true
+  # Length of the summary window in seconds. Each player has their
+  # own independent timer that starts when they first mine a block
+  # inside an enchantment zone.
+  summary-time: "30"
+  # Message sent to the player when their window expires. Only sent
+  # if they mined at least one block inside a zone during the window.
+  message:
+    - ""
+    - "&6&l30s Summary"
+    - "&f Tokens &7earned from enchants: %tokens_obtained% &7(&f%tokens_obtained_abreviated%&7)"
+    - "&f Money &7earned from enchants: %money_obtained% &7(&f%money_obtained_abreviated%&7)"
+    - "&7Hover &fhere &7for a Detailed Summary"
+  # When enabled, the word(s) defined in hover-in within the summary
+  # message become hoverable using Minecraft's HoverEvent (JSON text
+  # component). When disabled, the message is sent as plain text.
+  hover-toggle: enabled
+  hover-in: "here"
+  # Hover tooltip lines shown when hovering over the hover-in word.
+  # %blocks_summary% is replaced with the total blocks broken in the
+  # zone during the window.
+  hover-text:
+    - "&7Blocks Broken: %blocks_summary%"
+    - "&7Detailed Summary BreakDown"
+  # Appended below hover-text inside the hover tooltip, one line per
+  # enchantment that proc'd at least once during the window. Sorted by
+  # proc count descending (most procs first).
+  enchant-procs-format:
+    - "%enchant_rawname% &7(&f%enchant_procs% Procs&7)"
